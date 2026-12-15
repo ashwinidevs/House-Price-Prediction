@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>House Price Prediction</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>Bengaluru House Price Prediction</h1>
+
+      <p>Enter your house details to estimate its price.</p>
+
+      <form action="/predict" method="POST">
+        <label>Area Type</label>
+        <select name="area_type" required>
+          <option value="">Select Area Type</option>
+          <option value="Super built-up Area">Super built-up Area</option>
+          <option value="Built-up Area">Built-up Area</option>
+          <option value="Plot Area">Plot Area</option>
+          <option value="Carpet Area">Carpet Area</option>
+        </select>
+
+        <label>Location</label>
+        <input
+          type="text"
+          name="location"
+          placeholder="Enter location"
+          required
+        />
+
+        <label>Number of Bedrooms</label>
+        <input type="number" name="size" min="1" required />
+
+        <label>Total Square Feet</label>
+        <input type="number" name="total_sqft" min="1" step="any" required />
+
+        <label>Number of Bathrooms</label>
+        <input type="number" name="bath" min="1" required />
+
+        <button type="submit">Predict Price</button>
+      </form>
+
+      <div class="result">
+        <h2>Estimated House Price</h2>
+       {% if prediction is not none %}
+    <p>₹ {{ prediction }} Lakhs</p>
+{% else %}
+    <p>Prediction will appear here.</p>
+{% endif %}
+      </div>
+    </div>
+  </body>
+</html>
